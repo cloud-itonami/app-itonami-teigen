@@ -1,0 +1,1910 @@
+{
+  "actionTypes": {
+    "activate-operator-consent": {
+      "apiName": "activate-operator-consent",
+      "description": "Record the operator's signed consent to participate in teigen actor governance.",
+      "displayName": "Activate Operator Consent",
+      "operations": [
+        {
+          "objectTypeApiName": "OperatorEntity",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "consentSignedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ConsentSignedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isConsentActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsConsentActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "operatorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OperatorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "orgName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OrgName",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.activate-operator-consent",
+      "status": "ACTIVE"
+    },
+    "approve-governor-check": {
+      "apiName": "approve-governor-check",
+      "description": "Record a governor (G1–G10) approval or rejection decision for a petition draft.",
+      "displayName": "Approve Governor Check",
+      "operations": [
+        {
+          "objectTypeApiName": "GovernorApproval",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "approvalId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ApprovalId",
+          "required": true,
+          "typeClasses": []
+        },
+        "approvedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ApprovedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "isApproved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsApproved",
+          "required": true,
+          "typeClasses": []
+        },
+        "petitionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PetitionId",
+          "required": false,
+          "typeClasses": []
+        },
+        "rejectionReason": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RejectionReason",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.approve-governor-check",
+      "status": "ACTIVE"
+    },
+    "draft-teigen-petition": {
+      "apiName": "draft-teigen-petition",
+      "description": "Deterministically compose a petition draft from regulatory burden facts and shomen :ask-* classification, without LLM involvement.",
+      "displayName": "Draft Teigen Petition",
+      "operations": [
+        {
+          "objectTypeApiName": "TeigenPetition",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "burdenDescription": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BurdenDescription",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "draftedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DraftedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isDraft": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsDraft",
+          "required": false,
+          "typeClasses": []
+        },
+        "operatorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OperatorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "petitionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PetitionId",
+          "required": true,
+          "typeClasses": []
+        },
+        "regulatoryBasis": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RegulatoryBasis",
+          "required": true,
+          "typeClasses": []
+        },
+        "title": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Title",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.draft-teigen-petition",
+      "status": "ACTIVE"
+    },
+    "register-submission-channel": {
+      "apiName": "register-submission-channel",
+      "description": "Register a new regulatory reform submission channel (public comment, reform hotline, or operational request).",
+      "displayName": "Register Submission Channel",
+      "operations": [
+        {
+          "objectTypeApiName": "SubmissionChannel",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "channelId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ChannelId",
+          "required": true,
+          "typeClasses": []
+        },
+        "channelType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ChannelType",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetAgency": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetAgency",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.register-submission-channel",
+      "status": "ACTIVE"
+    },
+    "submit-with-signature": {
+      "apiName": "submit-with-signature",
+      "description": "Submit a governor-approved petition through a designated channel, requiring a human signature for live submission.",
+      "displayName": "Submit Petition with Human Signature",
+      "operations": [
+        {
+          "objectTypeApiName": "PetitionSubmission",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "channelId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ChannelId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "humanSignatureId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HumanSignatureId",
+          "required": true,
+          "typeClasses": []
+        },
+        "petitionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PetitionId",
+          "required": false,
+          "typeClasses": []
+        },
+        "responseReceivedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ResponseReceivedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": true,
+          "typeClasses": []
+        },
+        "submissionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SubmissionId",
+          "required": true,
+          "typeClasses": []
+        },
+        "submittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmittedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.submit-with-signature",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-teigen under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "GovernorApproval": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "petition",
+          "cardinality": "ONE",
+          "displayName": "petition",
+          "foreignKeyPropertyApiName": "petitionId",
+          "linkTypeRid": "ri.TeigenPetition.petition-governor-approvals.GovernorApproval",
+          "objectTypeApiName": "TeigenPetition",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "GovernorApproval",
+        "datasources": [],
+        "description": "An approval record from one of the G1–G10 governors validating a petition before submission.",
+        "displayName": "Governor Approval",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "approvalId",
+        "properties": {
+          "approvalId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ApprovalId",
+            "rid": "ri.GovernorApproval.approvalId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "approvedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ApprovedAt",
+            "rid": "ri.GovernorApproval.approvedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.GovernorApproval.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.GovernorApproval.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.GovernorApproval.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.GovernorApproval.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernorId",
+            "rid": "ri.GovernorApproval.governorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isApproved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsApproved",
+            "rid": "ri.GovernorApproval.isApproved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "petitionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PetitionId",
+            "rid": "ri.GovernorApproval.petitionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rejectionReason": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RejectionReason",
+            "rid": "ri.GovernorApproval.rejectionReason",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.GovernorApproval.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.GovernorApproval.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.GovernorApproval",
+        "status": "ACTIVE",
+        "titleProperty": "approvalId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "OperatorEntity": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "petitions",
+          "cardinality": "MANY",
+          "displayName": "petitions",
+          "linkTypeRid": "ri.OperatorEntity.operator-petitions.TeigenPetition",
+          "objectTypeApiName": "TeigenPetition",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "OperatorEntity",
+        "datasources": [],
+        "description": "The business operator (jigyou-sha) that is the principal of the teigen actor and the source of the petition's voice.",
+        "displayName": "Operator Entity",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "operatorId",
+        "properties": {
+          "consentSignedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ConsentSignedAt",
+            "rid": "ri.OperatorEntity.consentSignedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.OperatorEntity.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.OperatorEntity.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.OperatorEntity.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.OperatorEntity.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isConsentActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsConsentActive",
+            "rid": "ri.OperatorEntity.isConsentActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "operatorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OperatorId",
+            "rid": "ri.OperatorEntity.operatorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "orgName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OrgName",
+            "rid": "ri.OperatorEntity.orgName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.OperatorEntity.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.OperatorEntity.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.OperatorEntity",
+        "status": "ACTIVE",
+        "titleProperty": "operatorId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "PetitionSubmission": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "petition",
+          "cardinality": "ONE",
+          "displayName": "petition",
+          "foreignKeyPropertyApiName": "petitionId",
+          "linkTypeRid": "ri.TeigenPetition.petition-submissions.PetitionSubmission",
+          "objectTypeApiName": "TeigenPetition",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "channel",
+          "cardinality": "ONE",
+          "displayName": "channel",
+          "foreignKeyPropertyApiName": "channelId",
+          "linkTypeRid": "ri.SubmissionChannel.submission-channels.PetitionSubmission",
+          "objectTypeApiName": "SubmissionChannel",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "PetitionSubmission",
+        "datasources": [],
+        "description": "A record of a petition that has been submitted through a channel, tracking its lifecycle and outcome.",
+        "displayName": "Petition Submission",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "submissionId",
+        "properties": {
+          "channelId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ChannelId",
+            "rid": "ri.PetitionSubmission.channelId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.PetitionSubmission.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.PetitionSubmission.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.PetitionSubmission.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.PetitionSubmission.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "humanSignatureId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HumanSignatureId",
+            "rid": "ri.PetitionSubmission.humanSignatureId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "petitionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PetitionId",
+            "rid": "ri.PetitionSubmission.petitionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "responseReceivedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ResponseReceivedAt",
+            "rid": "ri.PetitionSubmission.responseReceivedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.PetitionSubmission.status",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submissionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SubmissionId",
+            "rid": "ri.PetitionSubmission.submissionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SubmittedAt",
+            "rid": "ri.PetitionSubmission.submittedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.PetitionSubmission.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.PetitionSubmission.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.PetitionSubmission",
+        "status": "ACTIVE",
+        "titleProperty": "submissionId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "SubmissionChannel": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "submissions",
+          "cardinality": "MANY",
+          "displayName": "submissions",
+          "linkTypeRid": "ri.SubmissionChannel.submission-channels.PetitionSubmission",
+          "objectTypeApiName": "PetitionSubmission",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "SubmissionChannel",
+        "datasources": [],
+        "description": "A regulatory reform submission route (public comment, reform hotline, operational request) through which a petition is filed.",
+        "displayName": "Submission Channel",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "channelId",
+        "properties": {
+          "channelId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ChannelId",
+            "rid": "ri.SubmissionChannel.channelId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "channelType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ChannelType",
+            "rid": "ri.SubmissionChannel.channelType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.SubmissionChannel.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.SubmissionChannel.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.SubmissionChannel.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.SubmissionChannel.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.SubmissionChannel.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetAgency": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetAgency",
+            "rid": "ri.SubmissionChannel.targetAgency",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.SubmissionChannel.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.SubmissionChannel.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.SubmissionChannel",
+        "status": "ACTIVE",
+        "titleProperty": "channelId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "TeigenPetition": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "operator",
+          "cardinality": "ONE",
+          "displayName": "operator",
+          "foreignKeyPropertyApiName": "operatorId",
+          "linkTypeRid": "ri.OperatorEntity.operator-petitions.TeigenPetition",
+          "objectTypeApiName": "OperatorEntity",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "governorApprovals",
+          "cardinality": "MANY",
+          "displayName": "governorApprovals",
+          "linkTypeRid": "ri.TeigenPetition.petition-governor-approvals.GovernorApproval",
+          "objectTypeApiName": "GovernorApproval",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "submissions",
+          "cardinality": "MANY",
+          "displayName": "submissions",
+          "linkTypeRid": "ri.TeigenPetition.petition-submissions.PetitionSubmission",
+          "objectTypeApiName": "PetitionSubmission",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "TeigenPetition",
+        "datasources": [],
+        "description": "A deterministic petition draft composed from regulatory burden facts, targeting ministry or agency procedural reform.",
+        "displayName": "Teigen Petition",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "petitionId",
+        "properties": {
+          "burdenDescription": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BurdenDescription",
+            "rid": "ri.TeigenPetition.burdenDescription",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.TeigenPetition.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "draftedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DraftedAt",
+            "rid": "ri.TeigenPetition.draftedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.TeigenPetition.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.TeigenPetition.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.TeigenPetition.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isDraft": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsDraft",
+            "rid": "ri.TeigenPetition.isDraft",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "operatorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OperatorId",
+            "rid": "ri.TeigenPetition.operatorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "petitionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PetitionId",
+            "rid": "ri.TeigenPetition.petitionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "regulatoryBasis": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegulatoryBasis",
+            "rid": "ri.TeigenPetition.regulatoryBasis",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "title": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Title",
+            "rid": "ri.TeigenPetition.title",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.TeigenPetition.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.TeigenPetition.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.TeigenPetition",
+        "status": "ACTIVE",
+        "titleProperty": "petitionId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiTeigen",
+    "description": "Governed actor ontology for operator-initiated regulatory reform petitions (teigen), covering petition drafting, governor approval, and submission tracking.",
+    "displayName": "Teigen — Operator Petition Actor",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-teigen-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}

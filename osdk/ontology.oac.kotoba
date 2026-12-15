@@ -1,0 +1,103 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-teigen
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.teigenteigenactor.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-teigen")
+  (:iri-base "https://itonami.cloud/ns/teigen-teigen-actor#")
+
+  (class :teigen-teigen-actor/TeigenPetition
+    (:extends [:kotoba/Resource])
+    (:implements [:teigen-teigen-actor/DomainGovernedArtifact])
+    (:primary-key :teigen-teigen-actor/petitionId)
+    (:required [:teigen-teigen-actor/petitionId :teigen-teigen-actor/title :teigen-teigen-actor/regulatoryBasis :teigen-teigen-actor/burdenDescription :teigen-teigen-actor/draftedAt :teigen-teigen-actor/isDraft :teigen-teigen-actor/operatorId])
+    (:invariant "The operatorId on every TeigenPetition must match the OperatorEntity that holds active consent.")
+    (:meaning "Governs that the petition's voice belongs exclusively to the operator entity (G1: principal = operator), never to a third party."))
+
+  (class :teigen-teigen-actor/OperatorEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:teigen-teigen-actor/DomainGovernedArtifact])
+    (:primary-key :teigen-teigen-actor/operatorId)
+    (:required [:teigen-teigen-actor/operatorId :teigen-teigen-actor/orgName :teigen-teigen-actor/consentSignedAt :teigen-teigen-actor/isConsentActive])
+    (:invariant "A TeigenPetition cannot have a PetitionSubmission unless all required GovernorApproval records show isApproved = true.")
+    (:meaning "Enforces sequential G1–G10 governor approval before any petition can advance to submission."))
+
+  (class :teigen-teigen-actor/GovernorApproval
+    (:extends [:kotoba/Resource])
+    (:implements [:teigen-teigen-actor/DomainGovernedArtifact])
+    (:primary-key :teigen-teigen-actor/approvalId)
+    (:required [:teigen-teigen-actor/approvalId :teigen-teigen-actor/governorId :teigen-teigen-actor/approvedAt :teigen-teigen-actor/isApproved :teigen-teigen-actor/rejectionReason :teigen-teigen-actor/petitionId])
+    (:invariant "Every PetitionSubmission must have a non-null humanSignatureId; R0 dry-run petitions remain isDraft = true.")
+    (:meaning "Ensures that live (non-dry-run) submissions require an explicit human signature, preventing fully autonomous filing."))
+
+  (class :teigen-teigen-actor/SubmissionChannel
+    (:extends [:kotoba/Resource])
+    (:implements [:teigen-teigen-actor/DomainGovernedArtifact])
+    (:primary-key :teigen-teigen-actor/channelId)
+    (:required [:teigen-teigen-actor/channelId :teigen-teigen-actor/channelType :teigen-teigen-actor/targetAgency :teigen-teigen-actor/isActive])
+    (:invariant "SubmissionChannel.channelType must be one of: pub-comment, reform-hotline, operational-request.")
+    (:meaning "Restricts submission channels to pub-comment, reform-hotline, and operational-request only — never petitions (chingen) or citizen complaints"))
+
+  (class :teigen-teigen-actor/PetitionSubmission
+    (:extends [:kotoba/Resource])
+    (:implements [:teigen-teigen-actor/DomainGovernedArtifact])
+    (:primary-key :teigen-teigen-actor/submissionId)
+    (:required [:teigen-teigen-actor/submissionId :teigen-teigen-actor/submittedAt :teigen-teigen-actor/humanSignatureId :teigen-teigen-actor/status :teigen-teigen-actor/responseReceivedAt :teigen-teigen-actor/petitionId :teigen-teigen-actor/channelId])
+    (:invariant "TeigenPetition.draftedAt must be set and the petition must be derivable from its regulatoryBasis and burdenDescription alone.")
+    (:meaning "Guarantees that petition text is composed deterministically from entry facts without LLM involvement, ensuring reproducibility."))
+
+  (relation :teigen-teigen-actor/operatorPetitions
+    (:from :teigen-teigen-actor/OperatorEntity)
+    (:to :teigen-teigen-actor/TeigenPetition)
+    (:foreign-key :teigen-teigen-actor/operatorId))
+
+  (relation :teigen-teigen-actor/petitionGovernorApprovals
+    (:from :teigen-teigen-actor/TeigenPetition)
+    (:to :teigen-teigen-actor/GovernorApproval)
+    (:foreign-key :teigen-teigen-actor/petitionId))
+
+  (relation :teigen-teigen-actor/petitionSubmissions
+    (:from :teigen-teigen-actor/TeigenPetition)
+    (:to :teigen-teigen-actor/PetitionSubmission)
+    (:foreign-key :teigen-teigen-actor/petitionId))
+
+  (relation :teigen-teigen-actor/submissionChannels
+    (:from :teigen-teigen-actor/SubmissionChannel)
+    (:to :teigen-teigen-actor/PetitionSubmission)
+    (:foreign-key :teigen-teigen-actor/channelId))
+
+  (action :teigen-teigen-actor/draft-teigen-petition
+    (:target :teigen-teigen-actor/TeigenPetition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Deterministically compose a petition draft from regulatory burden facts and shomen :ask-* classification, without LLM involvement."))
+
+  (action :teigen-teigen-actor/approve-governor-check
+    (:target :teigen-teigen-actor/GovernorApproval)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a governor (G1–G10) approval or rejection decision for a petition draft."))
+
+  (action :teigen-teigen-actor/submit-with-signature
+    (:target :teigen-teigen-actor/PetitionSubmission)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a governor-approved petition through a designated channel, requiring a human signature for live submission."))
+
+  (action :teigen-teigen-actor/activate-operator-consent
+    (:target :teigen-teigen-actor/OperatorEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record the operator's signed consent to participate in teigen actor governance."))
+
+  (action :teigen-teigen-actor/register-submission-channel
+    (:target :teigen-teigen-actor/SubmissionChannel)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new regulatory reform submission channel (public comment, reform hotline, or operational request)."))
+
+)
