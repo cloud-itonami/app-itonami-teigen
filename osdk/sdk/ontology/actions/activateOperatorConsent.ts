@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateOperatorConsent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    consentSignedAt: {
-      displayName: 'ConsentSignedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    consentOnFile: {
+      displayName: 'ConsentOnFile';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'boolean';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,6 +35,12 @@ export namespace activateOperatorConsent {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,22 +53,34 @@ export namespace activateOperatorConsent {
       nullable: false;
       type: 'string';
     };
-    isConsentActive: {
-      displayName: 'IsConsentActive';
+    lastReviewedAt: {
+      displayName: 'LastReviewedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'timestamp';
     };
-    operatorId: {
-      displayName: 'OperatorId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    operatorName: {
+      displayName: 'OperatorName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    orgName: {
-      displayName: 'OrgName';
+    regulatoryBurdenCount: {
+      displayName: 'RegulatoryBurdenCount';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -74,24 +98,32 @@ export namespace activateOperatorConsent {
   };
 
   /**
-   * Record the operator's signed consent to participate in teigen actor governance.
+   * Record the business operator's formal consent authorizing the governed actor to act on its behalf under G1 principal constraints.
    */
   export interface Params {
-    readonly consentSignedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly consentOnFile: ActionParam.PrimitiveType<'boolean'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isConsentActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly lastReviewedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly operatorId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly orgName: ActionParam.PrimitiveType<'string'>;
+    readonly operatorName: ActionParam.PrimitiveType<'string'>;
+
+    readonly regulatoryBurdenCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +133,7 @@ export namespace activateOperatorConsent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record the operator's signed consent to participate in teigen actor governance.
+     * Record the business operator's formal consent authorizing the governed actor to act on its behalf under G1 principal constraints.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateOperatorConsent.Params,
@@ -116,27 +148,31 @@ export namespace activateOperatorConsent {
 }
 
 /**
- * Record the operator's signed consent to participate in teigen actor governance.
+ * Record the business operator's formal consent authorizing the governed actor to act on its behalf under G1 principal constraints.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} consentSignedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} consentOnFile
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isConsentActive
- * @param {ActionParam.PrimitiveType<"string">} operatorId
- * @param {ActionParam.PrimitiveType<"string">} orgName
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastReviewedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} operatorName
+ * @param {ActionParam.PrimitiveType<"integer">} regulatoryBurdenCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface activateOperatorConsent extends ActionDefinition<activateOperatorConsent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateOperatorConsent';
-    description: "Record the operator's signed consent to participate in teigen actor governance.";
+    description: "Record the business operator's formal consent authorizing the governed actor to act on its behalf under G1 principal constraints.";
     displayName: 'Activate Operator Consent';
     modifiedEntities: {
       OperatorEntity: {

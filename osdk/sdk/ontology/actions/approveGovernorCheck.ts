@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveGovernorCheck {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    approvalId: {
-      displayName: 'ApprovalId';
+    approvalDecision: {
+      displayName: 'ApprovalDecision';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    approvedAt: {
-      displayName: 'ApprovedAt';
+    approvalTimestamp: {
+      displayName: 'ApprovalTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -34,6 +40,12 @@ export namespace approveGovernorCheck {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,20 +65,20 @@ export namespace approveGovernorCheck {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    isNonPartisan: {
+      displayName: 'IsNonPartisan';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    petitionId: {
-      displayName: 'PetitionId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    rejectionReason: {
-      displayName: 'RejectionReason';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,16 +98,20 @@ export namespace approveGovernorCheck {
   };
 
   /**
-   * Record a governor (G1–G10) approval or rejection decision for a petition draft.
+   * Record a governor (G1–G10) approval decision on a teigen petition, enforcing non-partisan and non-commercial constraints.
    */
   export interface Params {
-    readonly approvalId: ActionParam.PrimitiveType<'string'>;
+    readonly approvalDecision: ActionParam.PrimitiveType<'string'>;
 
-    readonly approvedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly approvalTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -103,11 +119,11 @@ export namespace approveGovernorCheck {
 
     readonly governorId: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved: ActionParam.PrimitiveType<'boolean'>;
+    readonly isNonPartisan?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly petitionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly rejectionReason?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace approveGovernorCheck {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a governor (G1–G10) approval or rejection decision for a petition draft.
+     * Record a governor (G1–G10) approval decision on a teigen petition, enforcing non-partisan and non-commercial constraints.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveGovernorCheck.Params,
@@ -132,29 +148,31 @@ export namespace approveGovernorCheck {
 }
 
 /**
- * Record a governor (G1–G10) approval or rejection decision for a petition draft.
+ * Record a governor (G1–G10) approval decision on a teigen petition, enforcing non-partisan and non-commercial constraints.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} approvalId
- * @param {ActionParam.PrimitiveType<"timestamp">} approvedAt
+ * @param {ActionParam.PrimitiveType<"string">} approvalDecision
+ * @param {ActionParam.PrimitiveType<"timestamp">} approvalTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} governorId
- * @param {ActionParam.PrimitiveType<"boolean">} isApproved
- * @param {ActionParam.PrimitiveType<"string">} [petitionId]
- * @param {ActionParam.PrimitiveType<"string">} [rejectionReason]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isNonPartisan]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approveGovernorCheck extends ActionDefinition<approveGovernorCheck.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveGovernorCheck';
-    description: 'Record a governor (G1–G10) approval or rejection decision for a petition draft.';
+    description: 'Record a governor (G1–G10) approval decision on a teigen petition, enforcing non-partisan and non-commercial constraints.';
     displayName: 'Approve Governor Check';
     modifiedEntities: {
       GovernorApproval: {

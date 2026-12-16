@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-teigen under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,24 @@ export const objTeigenPetition = defineObject({
   apiName: "TeigenPetition",
   displayName: "Teigen Petition",
   pluralDisplayName: "Teigen Petitions",
-  description: "A deterministic petition draft composed from regulatory burden facts, targeting ministry or agency procedural reform.",
-  primaryKeyPropertyApiName: "petitionId",
-  titlePropertyApiName: "petitionId",
+  description: "A deterministically drafted petition seeking review of a regulatory burden (paperwork, revenue stamps, or appearance requirements) identified by shomen's :ask-* classification.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    petitionId: str(),
-    title: str(),
-    regulatoryBasis: str(),
-    burdenDescription: str(),
+    entityId: str(),
+    petitionText: str(),
+    legalBasisCitation: str(),
+    shomenClassification: str(),
     draftedAt: ts(),
-    isDraft: bool(),
-    operatorId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isLiveSubmission: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,19 +155,23 @@ export const objOperatorEntity = defineObject({
   apiName: "OperatorEntity",
   displayName: "Operator Entity",
   pluralDisplayName: "Operator Entitys",
-  description: "The business operator (jigyou-sha) that is the principal of the teigen actor and the source of the petition's voice.",
-  primaryKeyPropertyApiName: "operatorId",
-  titlePropertyApiName: "operatorId",
+  description: "The business operator (G1 principal) whose regulatory burden motivates a teigen petition; distinct from the citizen-submitter in moushibumi.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    operatorId: str(),
-    orgName: str(),
-    consentSignedAt: ts(),
-    isConsentActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    operatorName: str(),
+    regulatoryBurdenCount: int(),
+    consentOnFile: bool(),
+    lastReviewedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,21 +181,23 @@ export const objGovernorApproval = defineObject({
   apiName: "GovernorApproval",
   displayName: "Governor Approval",
   pluralDisplayName: "Governor Approvals",
-  description: "An approval record from one of the G1–G10 governors validating a petition before submission.",
-  primaryKeyPropertyApiName: "approvalId",
-  titlePropertyApiName: "approvalId",
+  description: "An approval record issued by one of the ten independent governors (G1–G10) governing a teigen action, including the approveGovernorCheck step.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    approvalId: str(),
+    entityId: str(),
     governorId: str(),
-    approvedAt: ts(),
-    isApproved: bool(),
-    rejectionReason: str(),
-    petitionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    approvalDecision: str(),
+    approvalTimestamp: ts(),
+    isNonPartisan: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -155,19 +207,23 @@ export const objSubmissionChannel = defineObject({
   apiName: "SubmissionChannel",
   displayName: "Submission Channel",
   pluralDisplayName: "Submission Channels",
-  description: "A regulatory reform submission route (public comment, reform hotline, operational request) through which a petition is filed.",
-  primaryKeyPropertyApiName: "channelId",
-  titlePropertyApiName: "channelId",
+  description: "A registered government submission channel (public comment, regulatory reform hotline, operational request) through which teigen petitions may be filed.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    channelId: str(),
+    entityId: str(),
+    channelName: str(),
     channelType: str(),
-    targetAgency: str(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -177,22 +233,22 @@ export const objPetitionSubmission = defineObject({
   apiName: "PetitionSubmission",
   displayName: "Petition Submission",
   pluralDisplayName: "Petition Submissions",
-  description: "A record of a petition that has been submitted through a channel, tracking its lifecycle and outcome.",
-  primaryKeyPropertyApiName: "submissionId",
-  titlePropertyApiName: "submissionId",
+  description: "A concrete submission event linking a drafted TeigenPetition to a SubmissionChannel, carrying the operator's signature and execution-mode state.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    submissionId: str(),
-    submittedAt: ts(),
-    humanSignatureId: str(),
-    status: str(),
-    responseReceivedAt: ts(),
-    petitionId: str(),
-    channelId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    submissionTimestamp: ts(),
+    signatureVerified: bool(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -218,7 +274,7 @@ export const linkOperatorPetitions = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "operatorId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkPetitionGovernorApprovals = defineLink({
@@ -241,7 +297,7 @@ export const linkPetitionGovernorApprovals = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "petitionId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkPetitionSubmissions = defineLink({
@@ -264,7 +320,7 @@ export const linkPetitionSubmissions = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "petitionId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkSubmissionChannels = defineLink({
@@ -287,20 +343,89 @@ export const linkSubmissionChannels = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "channelId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkOperatorGovernorApprovals = defineLink({
+  apiName: "operatorGovernorApprovals",
+  one: {
+    object: objOperatorEntity,
+    metadata: {
+      apiName: "governorApprovals",
+      displayName: "governorApprovals",
+      pluralDisplayName: "governorApprovals",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGovernorApproval,
+    metadata: {
+      apiName: "operator",
+      displayName: "operator",
+      pluralDisplayName: "operator",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "teigenGovernedActorToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "teigenGovernedActorGovernedRecords",
+      displayName: "teigenGovernedActorGovernedRecords",
+      pluralDisplayName: "teigenGovernedActorGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTeigenPetition,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "teigenGovernedActorToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "teigenGovernedActorDomainItems",
+      displayName: "teigenGovernedActorDomainItems",
+      pluralDisplayName: "teigenGovernedActorDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTeigenPetition,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionDraftTeigenPetition = defineCreateObjectAction({
   objectType: objTeigenPetition,
   apiName: "draft-teigen-petition",
   displayName: "Draft Teigen Petition",
-  description: "Deterministically compose a petition draft from regulatory burden facts and shomen :ask-* classification, without LLM involvement.",
+  description: "Deterministically compose a petition from shomen :ask-* entry facts and statutory citations, producing a dry-run draft without LLM involvement.",
   status: "active",
   parameterConfiguration: {
-    petitionId: reqStr(),
-    title: reqStr(),
-    regulatoryBasis: reqStr(),
-    burdenDescription: reqStr(),
+    entityId: reqStr(),
+    petitionText: reqStr(),
+    legalBasisCitation: reqStr(),
+    shomenClassification: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -313,51 +438,13 @@ export const actionApproveGovernorCheck = defineCreateObjectAction({
   objectType: objGovernorApproval,
   apiName: "approve-governor-check",
   displayName: "Approve Governor Check",
-  description: "Record a governor (G1–G10) approval or rejection decision for a petition draft.",
+  description: "Record a governor (G1–G10) approval decision on a teigen petition, enforcing non-partisan and non-commercial constraints.",
   status: "active",
   parameterConfiguration: {
-    approvalId: reqStr(),
+    entityId: reqStr(),
     governorId: reqStr(),
-    approvedAt: reqTs(),
-    isApproved: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSubmitWithSignature = defineCreateObjectAction({
-  objectType: objPetitionSubmission,
-  apiName: "submit-with-signature",
-  displayName: "Submit Petition with Human Signature",
-  description: "Submit a governor-approved petition through a designated channel, requiring a human signature for live submission.",
-  status: "active",
-  parameterConfiguration: {
-    submissionId: reqStr(),
-    submittedAt: reqTs(),
-    humanSignatureId: reqStr(),
-    status: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionActivateOperatorConsent = defineCreateObjectAction({
-  objectType: objOperatorEntity,
-  apiName: "activate-operator-consent",
-  displayName: "Activate Operator Consent",
-  description: "Record the operator's signed consent to participate in teigen actor governance.",
-  status: "active",
-  parameterConfiguration: {
-    operatorId: reqStr(),
-    orgName: reqStr(),
-    consentSignedAt: reqTs(),
-    isConsentActive: reqBool(),
+    approvalDecision: reqStr(),
+    approvalTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -370,13 +457,51 @@ export const actionRegisterSubmissionChannel = defineCreateObjectAction({
   objectType: objSubmissionChannel,
   apiName: "register-submission-channel",
   displayName: "Register Submission Channel",
-  description: "Register a new regulatory reform submission channel (public comment, reform hotline, or operational request).",
+  description: "Register a new government submission channel (public comment, regulatory reform hotline, or operational request) into the ontology.",
   status: "active",
   parameterConfiguration: {
-    channelId: reqStr(),
+    entityId: reqStr(),
+    channelName: reqStr(),
     channelType: reqStr(),
-    targetAgency: reqStr(),
     isActive: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionSubmitWithSignature = defineCreateObjectAction({
+  objectType: objPetitionSubmission,
+  apiName: "submit-with-signature",
+  displayName: "Submit With Signature",
+  description: "File a governor-approved teigen petition through a registered channel, requiring human signature verification before live submission.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    submissionTimestamp: reqTs(),
+    signatureVerified: reqBool(),
+    statusLabel: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionActivateOperatorConsent = defineCreateObjectAction({
+  objectType: objOperatorEntity,
+  apiName: "activate-operator-consent",
+  displayName: "Activate Operator Consent",
+  description: "Record the business operator's formal consent authorizing the governed actor to act on its behalf under G1 principal constraints.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    operatorName: reqStr(),
+    regulatoryBurdenCount: reqInt(),
+    consentOnFile: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

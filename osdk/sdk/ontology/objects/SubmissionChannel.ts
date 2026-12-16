@@ -17,14 +17,18 @@ import type {
 
 export namespace SubmissionChannel {
   export type PropertyKeys =
-    | 'channelId'
+    | 'canonicalTargetId'
+    | 'channelName'
     | 'channelType'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'targetAgency'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -36,9 +40,15 @@ export namespace SubmissionChannel {
     /**
      *   property status: active
      *
-     *   display name: 'ChannelId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly channelId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ChannelName'
+     */
+    readonly channelName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,6 +70,12 @@ export namespace SubmissionChannel {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -78,9 +94,21 @@ export namespace SubmissionChannel {
     /**
      *   property status: active
      *
-     *   display name: 'TargetAgency'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly targetAgency: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,16 +142,16 @@ export interface SubmissionChannel extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SubmissionChannel';
-  primaryKeyApiName: 'channelId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SubmissionChannel.ObjectSet;
     props: SubmissionChannel.Props;
     linksType: SubmissionChannel.Links;
     strictProps: SubmissionChannel.StrictProps;
-    requiredProps: 'channelId';
+    requiredProps: 'entityId';
     apiName: 'SubmissionChannel';
-    description: 'A regulatory reform submission route (public comment, reform hotline, operational request) through which a petition is filed.';
+    description: 'A registered government submission channel (public comment, regulatory reform hotline, operational request) through which teigen petitions may be filed.';
     displayName: 'Submission Channel';
     icon: {
       type: 'blueprint';
@@ -132,24 +160,30 @@ export interface SubmissionChannel extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       submissions: $ObjectMetadata.Link<PetitionSubmission, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'channelId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChannelId'
+       *   display name: 'CanonicalTargetId'
        */
-      channelId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ChannelName'
+       */
+      channelName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -171,6 +205,12 @@ export interface SubmissionChannel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -189,9 +229,21 @@ export interface SubmissionChannel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TargetAgency'
+       *   display name: 'OntologyVerificationState'
        */
-      targetAgency: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,7 +259,7 @@ export interface SubmissionChannel extends $ObjectTypeDefinition {
     };
     rid: 'ri.SubmissionChannel';
     status: 'ACTIVE';
-    titleProperty: 'channelId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -217,7 +269,7 @@ export const SubmissionChannel = {
   type: 'object',
   apiName: 'SubmissionChannel',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'channelId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SubmissionChannel',

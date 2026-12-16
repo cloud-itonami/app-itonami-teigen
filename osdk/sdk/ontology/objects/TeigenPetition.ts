@@ -4,6 +4,8 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { OperatorEntity } from './OperatorEntity.js';
 import type { GovernorApproval } from './GovernorApproval.js';
 import type { PetitionSubmission } from './PetitionSubmission.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,23 +21,27 @@ import type {
 
 export namespace TeigenPetition {
   export type PropertyKeys =
-    | 'burdenDescription'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'draftedAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDraft'
-    | 'operatorId'
-    | 'petitionId'
-    | 'regulatoryBasis'
-    | 'title'
+    | 'isLiveSubmission'
+    | 'legalBasisCitation'
+    | 'ontologyVerificationState'
+    | 'petitionText'
+    | 'repositoryAnchorId'
+    | 'shomenClassification'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly governorApprovals: GovernorApproval.ObjectSet;
     readonly operator: $SingleLinkAccessor<OperatorEntity>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly submissions: PetitionSubmission.ObjectSet;
   }
 
@@ -43,9 +49,9 @@ export namespace TeigenPetition {
     /**
      *   property status: active
      *
-     *   display name: 'BurdenDescription'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly burdenDescription: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,6 +73,12 @@ export namespace TeigenPetition {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -79,33 +91,39 @@ export namespace TeigenPetition {
     /**
      *   property status: active
      *
-     *   display name: 'IsDraft'
+     *   display name: 'IsLiveSubmission'
      */
-    readonly isDraft: $PropType['boolean'] | undefined;
+    readonly isLiveSubmission: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'LegalBasisCitation'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly legalBasisCitation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PetitionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly petitionId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegulatoryBasis'
+     *   display name: 'PetitionText'
      */
-    readonly regulatoryBasis: $PropType['string'] | undefined;
+    readonly petitionText: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Title'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly title: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShomenClassification'
+     */
+    readonly shomenClassification: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,16 +157,16 @@ export interface TeigenPetition extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TeigenPetition';
-  primaryKeyApiName: 'petitionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TeigenPetition.ObjectSet;
     props: TeigenPetition.Props;
     linksType: TeigenPetition.Links;
     strictProps: TeigenPetition.StrictProps;
-    requiredProps: 'petitionId';
+    requiredProps: 'entityId';
     apiName: 'TeigenPetition';
-    description: 'A deterministic petition draft composed from regulatory burden facts, targeting ministry or agency procedural reform.';
+    description: "A deterministically drafted petition seeking review of a regulatory burden (paperwork, revenue stamps, or appearance requirements) identified by shomen's :ask-* classification.";
     displayName: 'Teigen Petition';
     icon: {
       type: 'blueprint';
@@ -157,26 +175,28 @@ export interface TeigenPetition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       governorApprovals: $ObjectMetadata.Link<GovernorApproval, true>;
       operator: $ObjectMetadata.Link<OperatorEntity, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       submissions: $ObjectMetadata.Link<PetitionSubmission, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'petitionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BurdenDescription'
+       *   display name: 'CanonicalTargetId'
        */
-      burdenDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,6 +218,12 @@ export interface TeigenPetition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,33 +236,39 @@ export interface TeigenPetition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDraft'
+       *   display name: 'IsLiveSubmission'
        */
-      isDraft: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isLiveSubmission: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'LegalBasisCitation'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      legalBasisCitation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PetitionId'
+       *   display name: 'OntologyVerificationState'
        */
-      petitionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegulatoryBasis'
+       *   display name: 'PetitionText'
        */
-      regulatoryBasis: $PropertyDef<'string', 'nullable', 'single'>;
+      petitionText: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Title'
+       *   display name: 'RepositoryAnchorId'
        */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShomenClassification'
+       */
+      shomenClassification: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,7 +284,7 @@ export interface TeigenPetition extends $ObjectTypeDefinition {
     };
     rid: 'ri.TeigenPetition';
     status: 'ACTIVE';
-    titleProperty: 'petitionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -262,7 +294,7 @@ export const TeigenPetition = {
   type: 'object',
   apiName: 'TeigenPetition',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'petitionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TeigenPetition',

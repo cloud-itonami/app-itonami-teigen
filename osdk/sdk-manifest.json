@@ -1,18 +1,18 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-teigen-v1",
   "ontologyApiName": "cloudItonamiAppItonamiTeigen",
-  "ontologySha256": "2c7c7a8ea6da7a26dc6f49d5e10f038feec0dfe58a09a80818b945e3a631d70c",
-  "ontologyMetadataSha256": "c1c139e83ab1e64c42bb52bcdf2513facc5c54aeaef4260044f441730dd6a3cb",
-  "sdkTreeSha256": "b937aa6e9c35e151b65c11f72a1239ef7753b117dccdfc14fd5324bcb7dd0857",
-  "fileCount": 18,
+  "ontologySha256": "7d541967a2cc56b64c68ac28f4c6592114bb495d93db8c0131110aafeea055a3",
+  "ontologyMetadataSha256": "a4a3d3bc57a0b27ca43afb3295a534e9878220761b311694eed5733d2a936c19",
+  "sdkTreeSha256": "7f34e3c06485f1e1bae8028f3829992d118e41e9c29eb0e9ca051b830dcc4e3e",
+  "fileCount": 20,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "b1d4cbab1c72240674f4af04f3a1ae449cce79480046262cbcbd6c9ea051b4d2"
+      "sha256": "a0c975174214792f1411cac3ccd9c40401df01c88a1e18f91391411d153aed89"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "dd7a720b9b635190a1e9ebe0379af228f525e5fe73f4a80badcb6194ce1f0054"
+      "sha256": "b63ab21100ca47c9a8c5be70080d277fc8c8414e5947264577fa0b267c62cbb1"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/activateOperatorConsent.ts",
-      "sha256": "b71379809d2759f2d3a7060ff162f6257dce8dcc2a685325998dde336830bd85"
+      "sha256": "b83ac96b0d82dd0f4591f5d35096b0707a9540ea9bf317f1f7177bf1c1f3b354"
     },
     {
       "path": "sdk/ontology/actions/approveGovernorCheck.ts",
-      "sha256": "824ba1cd30237fb537f99846fa40f26ef7eb7b932c19d1fa685d1d5c6063fd37"
+      "sha256": "b057cfa56b94537388c862ee44425c6fbd0eef1c3a823204f5e14c4585647f39"
     },
     {
       "path": "sdk/ontology/actions/draftTeigenPetition.ts",
-      "sha256": "ea398fcc0f6a7b95237bbb71a3432d910b1e40b9d6de6ddd0b0183bbcbbabf06"
+      "sha256": "2d3964c1569c562d6c0df83c55ac37a08efb91a8d9b5a2f1b1f6f240307d13f8"
     },
     {
       "path": "sdk/ontology/actions/registerSubmissionChannel.ts",
-      "sha256": "55adc3dca22095dcf3c49f4c117695c4fcc774b2cab118a014296aa94c989691"
+      "sha256": "67666841356971d08c7056074d5ac35cfa4f63706722adda80113ade1362c094"
     },
     {
       "path": "sdk/ontology/actions/submitWithSignature.ts",
-      "sha256": "65982891d395140b04f404ac295130fc040958909c87adfae68836bdbca7d51c"
+      "sha256": "0c4073f4a43b0146f3913d5c4772dc6cf579bd82556aca2623b591baa1be449b"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,31 +48,39 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "9de510ba42cee8a6eb11d1a02d6950bad7665d0e6a70e32b8091a31b47d2ac34"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "3e965d3b72d9e152fc21d728e4c4ba45d0a24628299bd697db3c4db6dd6381b0"
+      "sha256": "647593026629d8a8f27ba87c3f3764a4e95600e28398da1984735bf552689927"
     },
     {
       "path": "sdk/ontology/objects/GovernorApproval.ts",
-      "sha256": "02da90099f07b2032c5bacdf959526138fa2027321b6cb115c88fcfd3b231e04"
+      "sha256": "ce0bffac309b4417956747811f49f337402c1ce81c0d5fa4718c4bafbf2fe21f"
     },
     {
       "path": "sdk/ontology/objects/OperatorEntity.ts",
-      "sha256": "63d1d98fb3010cd66419ec825f0e83b1fa8c933cb29b2aa54ac90cc367e08531"
+      "sha256": "bdc12dc99b44a182c7984a1603f0e6abc10bde675412e77d9364d4c68338028a"
     },
     {
       "path": "sdk/ontology/objects/PetitionSubmission.ts",
-      "sha256": "6bf6163990325230714030ac146620782ce36acdf78253de33d4e5a5ed20f16b"
+      "sha256": "7e90a507350750792a447c5585b1317024bb6d8934bbc55ef0c3659105859435"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "ddd4f625ef1d3614f09b8461fae44587bf14a6af3901e136901f5d07d2b9317a"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "570e85afc7b8f1dc46c15d0b20630617ede66f19156b4e5bfa0adf36cd120974"
     },
     {
       "path": "sdk/ontology/objects/SubmissionChannel.ts",
-      "sha256": "86eeb5b1785b8c82016b224526a64b42322eb40a33fd3825dac64a3c9c2de5a9"
+      "sha256": "5231cea2ef5246e044a0d3ae9287af1232d1f8e89b0101d875d36dbca605c53f"
     },
     {
       "path": "sdk/ontology/objects/TeigenPetition.ts",
-      "sha256": "951bc9c748df2bc23350c1326c27f8d2b2b1c1f5c7dcb90d0d75e34c74f9cbb3"
+      "sha256": "f2062ff202021dc9e0681add7ed7f177954511c771c9dc230ee84cfe5a17f690"
     },
     {
       "path": "sdk/ontology/queries.ts",
