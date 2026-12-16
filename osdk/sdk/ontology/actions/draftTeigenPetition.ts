@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace draftTeigenPetition {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    burdenDescription: {
-      displayName: 'BurdenDescription';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -35,6 +35,12 @@ export namespace draftTeigenPetition {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,32 +53,38 @@ export namespace draftTeigenPetition {
       nullable: false;
       type: 'string';
     };
-    isDraft: {
-      displayName: 'IsDraft';
+    isLiveSubmission: {
+      displayName: 'IsLiveSubmission';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    operatorId: {
-      displayName: 'OperatorId';
+    legalBasisCitation: {
+      displayName: 'LegalBasisCitation';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    petitionId: {
-      displayName: 'PetitionId';
+    petitionText: {
+      displayName: 'PetitionText';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    regulatoryBasis: {
-      displayName: 'RegulatoryBasis';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    title: {
-      displayName: 'Title';
+    shomenClassification: {
+      displayName: 'ShomenClassification';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,10 +104,10 @@ export namespace draftTeigenPetition {
   };
 
   /**
-   * Deterministically compose a petition draft from regulatory burden facts and shomen :ask-* classification, without LLM involvement.
+   * Deterministically compose a petition from shomen :ask-* entry facts and statutory citations, producing a dry-run draft without LLM involvement.
    */
   export interface Params {
-    readonly burdenDescription: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,19 +115,23 @@ export namespace draftTeigenPetition {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDraft?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isLiveSubmission?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly operatorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly legalBasisCitation: ActionParam.PrimitiveType<'string'>;
 
-    readonly petitionId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly regulatoryBasis: ActionParam.PrimitiveType<'string'>;
+    readonly petitionText: ActionParam.PrimitiveType<'string'>;
 
-    readonly title: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly shomenClassification: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace draftTeigenPetition {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Deterministically compose a petition draft from regulatory burden facts and shomen :ask-* classification, without LLM involvement.
+     * Deterministically compose a petition from shomen :ask-* entry facts and statutory citations, producing a dry-run draft without LLM involvement.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: draftTeigenPetition.Params,
@@ -140,30 +156,32 @@ export namespace draftTeigenPetition {
 }
 
 /**
- * Deterministically compose a petition draft from regulatory burden facts and shomen :ask-* classification, without LLM involvement.
+ * Deterministically compose a petition from shomen :ask-* entry facts and statutory citations, producing a dry-run draft without LLM involvement.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} burdenDescription
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [draftedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDraft]
- * @param {ActionParam.PrimitiveType<"string">} [operatorId]
- * @param {ActionParam.PrimitiveType<"string">} petitionId
- * @param {ActionParam.PrimitiveType<"string">} regulatoryBasis
- * @param {ActionParam.PrimitiveType<"string">} title
+ * @param {ActionParam.PrimitiveType<"boolean">} [isLiveSubmission]
+ * @param {ActionParam.PrimitiveType<"string">} legalBasisCitation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} petitionText
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} shomenClassification
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface draftTeigenPetition extends ActionDefinition<draftTeigenPetition.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'draftTeigenPetition';
-    description: 'Deterministically compose a petition draft from regulatory burden facts and shomen :ask-* classification, without LLM involvement.';
+    description: 'Deterministically compose a petition from shomen :ask-* entry facts and statutory citations, producing a dry-run draft without LLM involvement.';
     displayName: 'Draft Teigen Petition';
     modifiedEntities: {
       TeigenPetition: {

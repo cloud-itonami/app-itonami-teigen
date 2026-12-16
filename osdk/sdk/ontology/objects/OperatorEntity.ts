@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TeigenPetition } from './TeigenPetition.js';
+import type { GovernorApproval } from './GovernorApproval.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,18 +18,23 @@ import type {
 
 export namespace OperatorEntity {
   export type PropertyKeys =
-    | 'consentSignedAt'
+    | 'canonicalTargetId'
+    | 'consentOnFile'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isConsentActive'
-    | 'operatorId'
-    | 'orgName'
+    | 'lastReviewedAt'
+    | 'ontologyVerificationState'
+    | 'operatorName'
+    | 'regulatoryBurdenCount'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly governorApprovals: GovernorApproval.ObjectSet;
     readonly petitions: TeigenPetition.ObjectSet;
   }
 
@@ -36,9 +42,15 @@ export namespace OperatorEntity {
     /**
      *   property status: active
      *
-     *   display name: 'ConsentSignedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consentSignedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConsentOnFile'
+     */
+    readonly consentOnFile: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -54,6 +66,12 @@ export namespace OperatorEntity {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -66,21 +84,33 @@ export namespace OperatorEntity {
     /**
      *   property status: active
      *
-     *   display name: 'IsConsentActive'
+     *   display name: 'LastReviewedAt'
      */
-    readonly isConsentActive: $PropType['boolean'] | undefined;
+    readonly lastReviewedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operatorId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrgName'
+     *   display name: 'OperatorName'
      */
-    readonly orgName: $PropType['string'] | undefined;
+    readonly operatorName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegulatoryBurdenCount'
+     */
+    readonly regulatoryBurdenCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,16 +144,16 @@ export interface OperatorEntity extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'OperatorEntity';
-  primaryKeyApiName: 'operatorId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: OperatorEntity.ObjectSet;
     props: OperatorEntity.Props;
     linksType: OperatorEntity.Links;
     strictProps: OperatorEntity.StrictProps;
-    requiredProps: 'operatorId';
+    requiredProps: 'entityId';
     apiName: 'OperatorEntity';
-    description: "The business operator (jigyou-sha) that is the principal of the teigen actor and the source of the petition's voice.";
+    description: 'The business operator (G1 principal) whose regulatory burden motivates a teigen petition; distinct from the citizen-submitter in moushibumi.';
     displayName: 'Operator Entity';
     icon: {
       type: 'blueprint';
@@ -132,24 +162,31 @@ export interface OperatorEntity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      governorApprovals: $ObjectMetadata.Link<GovernorApproval, true>;
       petitions: $ObjectMetadata.Link<TeigenPetition, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operatorId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConsentSignedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      consentSignedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConsentOnFile'
+       */
+      consentOnFile: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -165,6 +202,12 @@ export interface OperatorEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -177,21 +220,33 @@ export interface OperatorEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsConsentActive'
+       *   display name: 'LastReviewedAt'
        */
-      isConsentActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastReviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'OntologyVerificationState'
        */
-      operatorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrgName'
+       *   display name: 'OperatorName'
        */
-      orgName: $PropertyDef<'string', 'nullable', 'single'>;
+      operatorName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegulatoryBurdenCount'
+       */
+      regulatoryBurdenCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,7 +262,7 @@ export interface OperatorEntity extends $ObjectTypeDefinition {
     };
     rid: 'ri.OperatorEntity';
     status: 'ACTIVE';
-    titleProperty: 'operatorId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -217,7 +272,7 @@ export const OperatorEntity = {
   type: 'object',
   apiName: 'OperatorEntity',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operatorId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.OperatorEntity',

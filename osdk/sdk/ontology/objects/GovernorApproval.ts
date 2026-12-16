@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TeigenPetition } from './TeigenPetition.js';
+import type { OperatorEntity } from './OperatorEntity.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,20 +18,23 @@ import type {
 
 export namespace GovernorApproval {
   export type PropertyKeys =
-    | 'approvalId'
-    | 'approvedAt'
+    | 'approvalDecision'
+    | 'approvalTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'governorId'
-    | 'isApproved'
-    | 'petitionId'
-    | 'rejectionReason'
+    | 'isNonPartisan'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly operator: $SingleLinkAccessor<OperatorEntity>;
     readonly petition: $SingleLinkAccessor<TeigenPetition>;
   }
 
@@ -38,15 +42,21 @@ export namespace GovernorApproval {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalId'
+     *   display name: 'ApprovalDecision'
      */
-    readonly approvalId: $PropType['string'];
+    readonly approvalDecision: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ApprovedAt'
+     *   display name: 'ApprovalTimestamp'
      */
-    readonly approvedAt: $PropType['timestamp'] | undefined;
+    readonly approvalTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,6 +69,12 @@ export namespace GovernorApproval {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,21 +96,21 @@ export namespace GovernorApproval {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'IsNonPartisan'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly isNonPartisan: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PetitionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly petitionId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RejectionReason'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly rejectionReason: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +144,16 @@ export interface GovernorApproval extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'GovernorApproval';
-  primaryKeyApiName: 'approvalId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: GovernorApproval.ObjectSet;
     props: GovernorApproval.Props;
     linksType: GovernorApproval.Links;
     strictProps: GovernorApproval.StrictProps;
-    requiredProps: 'approvalId';
+    requiredProps: 'entityId';
     apiName: 'GovernorApproval';
-    description: 'An approval record from one of the G1–G10 governors validating a petition before submission.';
+    description: 'An approval record issued by one of the ten independent governors (G1–G10) governing a teigen action, including the approveGovernorCheck step.';
     displayName: 'Governor Approval';
     icon: {
       type: 'blueprint';
@@ -146,30 +162,37 @@ export interface GovernorApproval extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      operator: $ObjectMetadata.Link<OperatorEntity, false>;
       petition: $ObjectMetadata.Link<TeigenPetition, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'approvalId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalId'
+       *   display name: 'ApprovalDecision'
        */
-      approvalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      approvalDecision: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ApprovedAt'
+       *   display name: 'ApprovalTimestamp'
        */
-      approvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      approvalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,6 +205,12 @@ export interface GovernorApproval extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +232,21 @@ export interface GovernorApproval extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'IsNonPartisan'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isNonPartisan: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PetitionId'
+       *   display name: 'OntologyVerificationState'
        */
-      petitionId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RejectionReason'
+       *   display name: 'RepositoryAnchorId'
        */
-      rejectionReason: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +262,7 @@ export interface GovernorApproval extends $ObjectTypeDefinition {
     };
     rid: 'ri.GovernorApproval';
     status: 'ACTIVE';
-    titleProperty: 'approvalId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +272,7 @@ export const GovernorApproval = {
   type: 'object',
   apiName: 'GovernorApproval',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'approvalId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.GovernorApproval',

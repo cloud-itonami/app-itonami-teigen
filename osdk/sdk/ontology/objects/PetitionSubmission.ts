@@ -18,17 +18,17 @@ import type {
 
 export namespace PetitionSubmission {
   export type PropertyKeys =
-    | 'channelId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'humanSignatureId'
-    | 'petitionId'
-    | 'responseReceivedAt'
-    | 'status'
-    | 'submissionId'
-    | 'submittedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'signatureVerified'
+    | 'statusLabel'
+    | 'submissionTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -41,9 +41,9 @@ export namespace PetitionSubmission {
     /**
      *   property status: active
      *
-     *   display name: 'ChannelId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly channelId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,6 +59,12 @@ export namespace PetitionSubmission {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -71,39 +77,33 @@ export namespace PetitionSubmission {
     /**
      *   property status: active
      *
-     *   display name: 'HumanSignatureId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly humanSignatureId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PetitionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly petitionId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResponseReceivedAt'
+     *   display name: 'SignatureVerified'
      */
-    readonly responseReceivedAt: $PropType['timestamp'] | undefined;
+    readonly signatureVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'StatusLabel'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmissionId'
+     *   display name: 'SubmissionTimestamp'
      */
-    readonly submissionId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'SubmittedAt'
-     */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly submissionTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,16 +137,16 @@ export interface PetitionSubmission extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PetitionSubmission';
-  primaryKeyApiName: 'submissionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PetitionSubmission.ObjectSet;
     props: PetitionSubmission.Props;
     linksType: PetitionSubmission.Links;
     strictProps: PetitionSubmission.StrictProps;
-    requiredProps: 'submissionId';
+    requiredProps: 'entityId';
     apiName: 'PetitionSubmission';
-    description: 'A record of a petition that has been submitted through a channel, tracking its lifecycle and outcome.';
+    description: "A concrete submission event linking a drafted TeigenPetition to a SubmissionChannel, carrying the operator's signature and execution-mode state.";
     displayName: 'Petition Submission';
     icon: {
       type: 'blueprint';
@@ -155,25 +155,25 @@ export interface PetitionSubmission extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       channel: $ObjectMetadata.Link<SubmissionChannel, false>;
       petition: $ObjectMetadata.Link<TeigenPetition, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'submissionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChannelId'
+       *   display name: 'CanonicalTargetId'
        */
-      channelId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,6 +189,12 @@ export interface PetitionSubmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -201,39 +207,33 @@ export interface PetitionSubmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HumanSignatureId'
+       *   display name: 'OntologyVerificationState'
        */
-      humanSignatureId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PetitionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      petitionId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResponseReceivedAt'
+       *   display name: 'SignatureVerified'
        */
-      responseReceivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      signatureVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'StatusLabel'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmissionId'
+       *   display name: 'SubmissionTimestamp'
        */
-      submissionId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SubmittedAt'
-       */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      submissionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +249,7 @@ export interface PetitionSubmission extends $ObjectTypeDefinition {
     };
     rid: 'ri.PetitionSubmission';
     status: 'ACTIVE';
-    titleProperty: 'submissionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +259,7 @@ export const PetitionSubmission = {
   type: 'object',
   apiName: 'PetitionSubmission',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'submissionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PetitionSubmission',
